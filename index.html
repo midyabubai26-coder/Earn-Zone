@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211a46">
+<title>EarnZone</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2fb;color:#211a46;font-family:Arial,sans-serif}
+header{background:#211a46;color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+.brand{font-size:25px;font-weight:800}.tag{color:#d5ccff;font-size:13px;margin-top:4px}
+.wrap{padding:16px;max-width:600px;margin:auto}.balance{background:linear-gradient(120deg,#7357e8,#4932a8);color:white;border-radius:18px;padding:20px;margin-top:-5px;box-shadow:0 8px 22px #211a4622}
+.small{font-size:13px;color:#ded6ff}.points{font-size:32px;font-weight:800;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.tile,.panel{background:white;border-radius:15px;padding:16px;box-shadow:0 3px 12px #211a4610}
+.tile b{display:block;margin:8px 0 4px}.muted{font-size:12px;color:#777}
+h3{font-size:17px;margin:20px 0 10px}.task{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+button{border:0;border-radius:10px;background:#7357e8;color:white;padding:10px 13px;font-weight:700}
+button:disabled{background:#b8b1d7}.nav{display:flex;justify-content:space-around;background:white;padding:12px;position:sticky;bottom:0;border-top:1px solid #eee}
+.nav button{background:transparent;color:#554c76;padding:8px}.nav button.active{background:#eee9ff;color:#5639cf}
+.hidden{display:none}.note{background:#fff5d9;padding:12px;border-radius:12px;color:#765600;font-size:12px;line-height:1.5}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ EarnZone</div><div class="tag">Earn • Reward • Grow</div></header>
+<div class="wrap">
+<section id="home">
+ <div class="balance"><div class="small">তোমার ডেমো ব্যালান্স</div><div class="points"><span id="points">250</span> EZ Points</div><div class="small">এগুলো পরীক্ষামূলক পয়েন্ট, আসল টাকা নয়।</div></div>
+ <div class="grid">
+  <div class="tile">▶️<b>Video Rewards</b><div class="muted">ভিডিও রিওয়ার্ড</div></div>
+  <div class="tile">✓<b>Daily Tasks</b><div class="muted">ছোট কাজ</div></div>
+  <div class="tile">👥<b>Referral</b><div class="muted">বন্ধু আমন্ত্রণ</div></div>
+  <div class="tile">🖼️<b>Upload</b><div class="muted">ছবি ও ভিডিও</div></div>
+ </div>
+ <h3>আজকের ডেমো টাস্ক</h3>
+ <div class="panel">
+  <div class="task"><div><b>Daily check-in</b><div class="muted">+10 EZ Points</div></div><button onclick="claim(this,10)">Claim</button></div>
+  <div class="task"><div><b>একটি ছোট কাজ</b><div class="muted">+20 EZ Points</div></div><button onclick="claim(this,20)">Claim</button></div>
+  <div class="task"><div><b>EarnZone শেয়ার</b><div class="muted">+15 EZ Points</div></div><button onclick="claim(this,15)">Claim</button></div>
+ </div>
+</section>
+<section id="wallet" class="hidden">
+ <h3>আমার Wallet</h3><div class="panel"><div class="muted">Demo balance</div><div class="points"><span id="walletPoints">250</span> EZ Points</div><p>UPI Withdrawal</p><input placeholder="UPI ID (ডেমো, এখানে আসল তথ্য দেবেন না)" disabled><button disabled>Withdrawal request (not active)</button></div>
+ <p class="note">UPI পেমেন্ট এখনো যুক্ত করা হয়নি। আসল টাকা তোলা বা ব্যাংক/UPI তথ্য নেওয়ার আগে নিরাপদ সার্ভার, যাচাই এবং অনুমোদিত পেমেন্ট পার্টনার দরকার।</p>
+</section>
+<section id="profile" class="hidden">
+ <h3>Profile</h3><div class="panel"><b>Guest User</b><p class="muted">EarnZone Demo • India</p><p>Admin panel ও লগইন পরবর্তী ডেভেলপমেন্ট ধাপে যুক্ত হবে।</p></div>
+</section>
+<section id="tasks" class="hidden"><h3>Tasks & Rewards</h3><div class="panel">এটি ডেমো সংস্করণ। এখানে কোনো বাস্তব অর্থ উপার্জনের নিশ্চয়তা নেই।</div></section>
+</div>
+<div class="nav">
+ <button class="active" onclick="show('home',this)">⌂<br>Home</button>
+ <button onclick="show('tasks',this)">✓<br>Tasks</button>
+ <button onclick="show('wallet',this)">▣<br>Wallet</button>
+ <button onclick="show('profile',this)">●<br>Profile</button>
+</div>
+<script>
+let balance=250;
+function claim(btn,amount){if(btn.disabled)return;balance+=amount;document.getElementById('points').textContent=balance;document.getElementById('walletPoints').textContent=balance;btn.textContent='Claimed';btn.disabled=true;}
+function show(id,btn){['home','wallet','profile','tasks'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');}
+</script>
+</body></html>

@@ -36,6 +36,10 @@ nav button{flex:0 0 auto}
  .homeWelcome{align-items:flex-start;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.adminLoginBackdrop{position:fixed;inset:0;background:#17102dcc;display:none;place-items:center;padding:18px;z-index:1000}
+.adminLoginCard{background:#fff;color:#211944;width:min(100%,390px);border-radius:18px;padding:22px;box-shadow:0 18px 60px #0004}
+.adminLoginCard h2{margin:0 0 8px}.adminLoginCard p{line-height:1.5}.adminLoginCard input{margin:8px 0 12px}.adminLoginActions{display:flex;gap:8px;flex-wrap:wrap}
 </style></head><body>
 <header><div><div class="brand">✦ EarnZone</div><div class="tag">EARN • REWARD • GROW</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="secondary" onclick="showPage('account')">User Panel</button></div></header>
 <main class="wrap">
@@ -69,7 +73,20 @@ nav button{flex:0 0 auto}
 </div></section>
 <section id="admin" class="page"><div class="homeWelcome"><div><h2 style="margin-bottom:4px">Admin Dashboard</h2><p>Manage sample content in this browser preview.</p></div><span class="tag" style="background:#eeeaff;color:#5138b4;padding:8px 12px;border-radius:20px">● DEMO ADMIN</span></div><div class="grid"><div class="card">🧑‍💻<b>Demo users</b><small>No real user accounts</small></div><div class="card">✓<b>Sample tasks</b><strong id="adminTaskCount">3</strong></div><div class="card">💳<b>Payment requests</b><strong>0</strong><small>Payments disabled</small></div><div class="card">🔒<b>Security</b><strong>Preview</strong><small>Not a secure admin login</small></div></div><div class="panel"><h2>Admin Panel</h2><p class="muted">Manage sample tasks in this browser preview. Changes are temporary and visible only in this browser session.</p><div class="statrow"><div class="stat"><strong>Demo</strong><small>Users</small></div><div class="stat"><strong id="adminTaskCountMirror">3</strong><small>Sample tasks overview</small></div><div class="stat"><strong>Off</strong><small>Real payments</small></div></div><h2 style="margin-top:22px">Add a demo task</h2><label for="newTaskName">Task name</label><input id="newTaskName" maxlength="50" placeholder="Example: Read the welcome page"><label for="newTaskPoints">Demo points (1–100)</label><input id="newTaskPoints" type="number" min="1" max="100" value="10"><button onclick="addDemoTask()">Add task</button><p id="adminMessage" class="muted" aria-live="polite"></p><h2 style="margin-top:22px">Task list</h2><div id="adminTaskList" class="muted">No added tasks yet.</div><div class="notice">Safety note: This is a public front-end demo, not a secure administrator account. Do not use it to manage real users, money, payments, passwords, or personal information. A real admin system requires a secure server, authentication, permissions, and a database.</div></div></section>
 <div class="notice"><b>Important:</b> EarnZone is a front-end demo. Points are not money, tasks do not generate income, and UPI payouts are inactive. Do not promise earnings until a lawful, funded rewards model and secure payment system exist.</div>
-</main><footer>© 2026 EarnZone · Free website starter</footer>
+</main>
+<div id="adminLoginBackdrop" class="adminLoginBackdrop" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+ <div class="adminLoginCard">
+  <h2 id="adminLoginTitle">Demo Admin Login</h2>
+  <p class="muted">Enter the sample demo code to preview the Admin Panel.</p>
+  <label for="adminDemoCode">Demo access code</label>
+  <input id="adminDemoCode" type="password" autocomplete="off" placeholder="Enter demo code">
+  <p class="muted" style="margin:0 0 12px">Sample code: <b>EZDEMO2026</b></p>
+  <p id="adminLoginMessage" class="muted" aria-live="polite"></p>
+  <div class="adminLoginActions"><button onclick="unlockDemoAdmin()">Login to Demo</button><button class="secondary" onclick="closeDemoAdminLogin()">Cancel</button></div>
+  <div class="notice">Demo-only screen. This code is public and is not secure authentication. Do not use real passwords or personal information.</div>
+ </div>
+</div>
+<footer>© 2026 EarnZone · Free website starter</footer>
 <script>
 let balance=250,claimed=0,earned=0;let walletTransactions=[];let demoTasks=[{name:'Daily check-in',points:10},{name:'Explore dashboard',points:15},{name:'Read community guidelines',points:20}];function update(){document.getElementById('points').textContent=balance;document.getElementById('walletPoints').textContent=balance;document.getElementById('completed').textContent=claimed;document.getElementById('userPanelPoints').textContent=balance+' EZ';document.getElementById('userPanelTasks').textContent=claimed;document.getElementById('walletEarned').textContent=earned+' EZ';document.getElementById('walletCount').textContent=walletTransactions.length;const hb=document.getElementById('homeBalance');if(hb)hb.textContent=balance+' EZ';const hc=document.getElementById('homeTaskCount');if(hc)hc.textContent=claimed;const ht=document.getElementById('homeTxCount');if(ht)ht.textContent=walletTransactions.length;const hp=document.getElementById('homeProgressLabel');if(hp)hp.textContent=claimed+' tasks';const hbar=document.getElementById('homeProgressBar');if(hbar)hbar.style.width=Math.min(100,claimed*20)+'%';renderWalletHistory();renderTaskCatalog()}
 function addWalletTransaction(title,amount){earned+=amount;walletTransactions.unshift({title,amount,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),date:new Date().toLocaleDateString()});}
@@ -115,5 +132,35 @@ function renderAdminTasks(){const list=document.getElementById('adminTaskList');
  const note=document.createElement('p');note.id='saveStatus';note.className='muted';note.textContent='✓ Demo data saves on this device in this browser only.';
  const panels=document.querySelectorAll('.panel');if(panels.length)panels[0].appendChild(note);
 })();
+
+// Demo-only Admin Login gate. This is not real security.
+(function(){
+ const originalShowPage=window.showPage;
+ let pendingAdmin=false;
+ window.showPage=function(id){
+  if(id==='admin' && sessionStorage.getItem('earnzone_demo_admin')!=='yes'){
+   pendingAdmin=true;
+   const back=document.getElementById('adminLoginBackdrop');
+   if(back)back.style.display='grid';
+   const input=document.getElementById('adminDemoCode');if(input){input.value='';input.focus();}
+   return;
+  }
+  originalShowPage(id);
+ };
+ window.unlockDemoAdmin=function(){
+  const input=document.getElementById('adminDemoCode');
+  const msg=document.getElementById('adminLoginMessage');
+  if(input && input.value==='EZDEMO2026'){
+   sessionStorage.setItem('earnzone_demo_admin','yes');
+   document.getElementById('adminLoginBackdrop').style.display='none';
+   if(pendingAdmin){pendingAdmin=false;originalShowPage('admin');}
+  }else if(msg){msg.textContent='Code did not match. Try the sample code shown above.';}
+ };
+ window.closeDemoAdminLogin=function(){
+  const back=document.getElementById('adminLoginBackdrop');if(back)back.style.display='none';
+  pendingAdmin=false;
+ };
+})();
+
 </script>
 </body></html>

@@ -40,6 +40,10 @@ nav button{flex:0 0 auto}
 .adminLoginBackdrop{position:fixed;inset:0;background:#17102dcc;display:none;place-items:center;padding:18px;z-index:1000}
 .adminLoginCard{background:#fff;color:#211944;width:min(100%,390px);border-radius:18px;padding:22px;box-shadow:0 18px 60px #0004}
 .adminLoginCard h2{margin:0 0 8px}.adminLoginCard p{line-height:1.5}.adminLoginCard input{margin:8px 0 12px}.adminLoginActions{display:flex;gap:8px;flex-wrap:wrap}
+
+.userAuthBackdrop{position:fixed;inset:0;background:#17102dcc;display:none;place-items:center;padding:18px;z-index:990}
+.userAuthCard{background:#fff;color:#211944;width:min(100%,410px);border-radius:18px;padding:22px;box-shadow:0 18px 60px #0004}
+.userAuthTabs{display:flex;gap:8px;margin:14px 0}.userAuthTabs button{flex:1}.userAuthTabs button.selected{background:#24184f;color:white}.userAuthCard h2{margin:0 0 8px}.userAuthCard p{line-height:1.5}
 </style></head><body>
 <header><div><div class="brand">✦ EarnZone</div><div class="tag">EARN • REWARD • GROW</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="secondary" onclick="showPage('account')">User Panel</button></div></header>
 <main class="wrap">
@@ -84,6 +88,18 @@ nav button{flex:0 0 auto}
   <p id="adminLoginMessage" class="muted" aria-live="polite"></p>
   <div class="adminLoginActions"><button onclick="unlockDemoAdmin()">Login to Demo</button><button class="secondary" onclick="closeDemoAdminLogin()">Cancel</button></div>
   <div class="notice">Demo-only screen. This code is public and is not secure authentication. Do not use real passwords or personal information.</div>
+ </div>
+</div>
+
+<div id="userAuthBackdrop" class="userAuthBackdrop" role="dialog" aria-modal="true" aria-labelledby="userAuthTitle">
+ <div class="userAuthCard">
+  <h2 id="userAuthTitle">Welcome to EarnZone</h2>
+  <p class="muted">Continue with a demo profile. No email, phone number, password, or OTP is needed.</p>
+  <div class="userAuthTabs"><button id="demoLoginTab" class="selected" onclick="setUserAuthMode('login')">Demo Login</button><button id="demoSignupTab" class="secondary" onclick="setUserAuthMode('signup')">Demo Signup</button></div>
+  <label for="demoUserName">Demo display name</label><input id="demoUserName" maxlength="24" autocomplete="off" placeholder="Example: Guest User">
+  <p id="userAuthMessage" class="muted" aria-live="polite">Enter any nickname to continue.</p>
+  <div class="adminLoginActions"><button id="userAuthContinue" onclick="continueDemoUser()">Login as Demo User</button><button class="secondary" onclick="closeUserAuth()">Cancel</button></div>
+  <div class="notice">Demo only: this does not create a real account or protect personal data. Do not enter real credentials or private information.</div>
  </div>
 </div>
 <footer>© 2026 EarnZone · Free website starter</footer>
@@ -162,5 +178,19 @@ function renderAdminTasks(){const list=document.getElementById('adminTaskList');
  };
 })();
 
+
+// Demo-only user login/signup: nickname only, no credentials or real accounts.
+(function(){
+ const originalShowPage=window.showPage;
+ let authMode='login';
+ function isDemoUser(){try{return !!localStorage.getItem('earnzone_demo_user_name')}catch(e){return false}}
+ window.setUserAuthMode=function(mode){authMode=mode==='signup'?'signup':'login';document.getElementById('demoLoginTab').classList.toggle('selected',authMode==='login');document.getElementById('demoSignupTab').classList.toggle('selected',authMode==='signup');document.getElementById('demoLoginTab').classList.toggle('secondary',authMode!=='login');document.getElementById('demoSignupTab').classList.toggle('secondary',authMode!=='signup');document.getElementById('userAuthContinue').textContent=authMode==='signup'?'Create Demo Profile':'Login as Demo User';document.getElementById('userAuthMessage').textContent=authMode==='signup'?'Choose a nickname for your demo profile.':'Enter your saved demo nickname, or choose any nickname to preview.';};
+ window.showPage=function(id){if(id==='account'&&!isDemoUser()){document.getElementById('userAuthBackdrop').style.display='grid';document.getElementById('demoUserName').focus();return;}originalShowPage(id);};
+ window.continueDemoUser=function(){const input=document.getElementById('demoUserName');const name=(input.value||'').trim();const msg=document.getElementById('userAuthMessage');if(name.length<2){msg.textContent='Please enter a nickname with at least 2 characters.';return;}try{localStorage.setItem('earnzone_demo_user_name',name);}catch(e){msg.textContent='Browser storage is unavailable. You can still preview the profile for this visit.';}const display=document.getElementById('displayName');if(display)display.value=name;const heading=document.getElementById('profileHeading');if(heading)heading.textContent=name;const avatar=document.querySelector('.avatar');if(avatar)avatar.textContent=name.charAt(0).toUpperCase();const saved=document.getElementById('savedName');if(saved)saved.textContent='Hello, '+name+'! (demo profile)';document.getElementById('userAuthBackdrop').style.display='none';originalShowPage('account');};
+ window.closeUserAuth=function(){document.getElementById('userAuthBackdrop').style.display='none';};
+ window.demoUserLogout=function(){try{localStorage.removeItem('earnzone_demo_user_name')}catch(e){};document.getElementById('userAuthBackdrop').style.display='grid';setUserAuthMode('login');document.getElementById('demoUserName').value='';};
+ // Add a clearly labelled demo logout control to the profile panel.
+ const account=document.getElementById('account');if(account){const panel=account.querySelector('.panel');if(panel){const btn=document.createElement('button');btn.className='secondary';btn.textContent='Logout Demo User';btn.style.marginTop='12px';btn.onclick=window.demoUserLogout;panel.appendChild(btn);}}
+})();
 </script>
 </body></html>

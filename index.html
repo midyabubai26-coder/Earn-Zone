@@ -45,6 +45,33 @@ nav button{flex:0 0 auto}
 .userAuthBackdrop{position:fixed;inset:0;background:#17102dcc;display:none;place-items:center;padding:18px;z-index:990}
 .userAuthCard{background:#fff;color:#211944;width:min(100%,410px);border-radius:18px;padding:22px;box-shadow:0 18px 60px #0004}
 .userAuthTabs{display:flex;gap:8px;margin:14px 0}.userAuthTabs button{flex:1}.userAuthTabs button.selected{background:#24184f;color:white}.userAuthCard h2{margin:0 0 8px}.userAuthCard p{line-height:1.5}
+
+/* Final UI polish: consistent spacing, accessibility and refined surfaces */
+:root{color-scheme:light;--ez-ink:#211944;--ez-purple:#5940c4;--ez-border:#e8e3f4;--ez-shadow:0 8px 24px rgba(43,28,91,.07)}
+body{background:radial-gradient(ellipse at 12% 0%,#eeeaff 0,transparent 34%),#f7f6fc;color:var(--ez-ink)}
+header{box-shadow:0 5px 20px rgba(28,17,70,.14)}
+.brand{letter-spacing:-.5px}
+.wrap{max-width:1040px}
+.hero{box-shadow:0 14px 32px rgba(73,50,168,.18);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff30;border-radius:50%;right:150px;top:-120px;pointer-events:none}
+.card,.panel,.videoCard{box-shadow:var(--ez-shadow);border-color:var(--ez-border)}
+.panel h2,.card b{letter-spacing:-.2px}
+nav{gap:7px}
+nav button{border:1px solid transparent;transition:background .15s,border-color .15s,transform .15s}
+nav button:hover{border-color:#d5cafa;transform:translateY(-1px)}
+button{box-shadow:0 2px 5px rgba(43,28,91,.08);transition:filter .15s,transform .15s,box-shadow .15s}
+button:hover:not(:disabled){filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 5px 12px rgba(43,28,91,.13)}
+button:focus-visible,input:focus-visible{outline:3px solid #aa9af5;outline-offset:2px}
+input{background:#fff;border-color:#ded8ee}input:focus{border-color:#8069e6;box-shadow:0 0 0 3px #8069e622;outline:none}
+.stat,.walletStat,.profileDetail{border:1px solid #eee9fa}
+.notice{box-shadow:0 3px 12px rgba(90,70,20,.04)}
+.videoThumb{position:relative}
+.videoBody{min-height:190px}
+.profileHero{box-shadow:inset 0 1px #fff}
+footer{border-top:1px solid var(--ez-border)}
+@media(max-width:700px){header{position:relative}.hero:after{right:-80px}.wrap{padding-left:14px;padding-right:14px}.panel{padding:15px}}
+@media(prefers-reduced-motion:reduce){button:hover:not(:disabled),nav button:hover{transform:none}}
+
 </style></head><body>
 <header><div><div class="brand">✦ EarnZone</div><div class="tag">EARN • REWARD • GROW</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="secondary" onclick="showPage('account')">User Panel</button></div></header>
 <main class="wrap">

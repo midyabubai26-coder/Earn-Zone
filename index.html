@@ -78,5 +78,42 @@ function claim(b,n){if(b.disabled)return;balance+=n;claimed++;addWalletTransacti
 function showPage(id){if(id==='admin')renderAdminTasks();document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 function renderTaskCatalog(){const catalog=document.getElementById('taskCatalog');if(!catalog)return;catalog.innerHTML='';demoTasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task';const info=document.createElement('div');const name=document.createElement('b');name.textContent=t.name;const points=document.createElement('small');points.textContent=' '+t.points+' demo points';info.append(name,document.createElement('br'),points);const claimButton=document.createElement('button');claimButton.textContent='Claim +'+t.points;claimButton.disabled=!!t.claimed; if(t.claimed){claimButton.textContent='Claimed'} claimButton.onclick=()=>{if(t.claimed)return;t.claimed=true;balance+=t.points;claimed++;addWalletTransaction(t.name,t.points);document.getElementById('userActivity').textContent=claimed+' sample task(s) claimed in this browser session.';update();renderAdminTasks()};row.append(info,claimButton);catalog.append(row)});if(!demoTasks.length)catalog.textContent='No demo tasks available yet.'}
 function renderAdminTasks(){const list=document.getElementById('adminTaskList');list.innerHTML='';demoTasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task';const info=document.createElement('div');const name=document.createElement('b');name.textContent=t.name;const points=document.createElement('small');points.textContent=' '+t.points+' demo points';info.append(name,document.createElement('br'),points);const del=document.createElement('button');del.className='secondary';del.textContent='Remove';del.onclick=()=>{demoTasks.splice(i,1);renderAdminTasks();renderTaskCatalog()};row.append(info,del);list.append(row)});document.getElementById('adminTaskCount').textContent=demoTasks.length;const mirror=document.getElementById('adminTaskCountMirror');if(mirror)mirror.textContent=demoTasks.length;if(!demoTasks.length)list.textContent='No sample tasks yet.'}function addDemoTask(){const name=document.getElementById('newTaskName').value.trim();const points=Number(document.getElementById('newTaskPoints').value);const msg=document.getElementById('adminMessage');if(!name){msg.textContent='Please enter a task name.';return}if(!Number.isInteger(points)||points<1||points>100){msg.textContent='Choose between 1 and 100 demo points.';return}demoTasks.push({name,points,claimed:false});document.getElementById('newTaskName').value='';msg.textContent='Demo task added in this browser session.';renderAdminTasks();renderTaskCatalog()}renderAdminTasks();renderTaskCatalog();function videoNotice(title){document.getElementById('videoMessage').textContent=title+' — sample video details only. No rewards are active.'}function copyInviteCode(){const v=document.getElementById('inviteCode').value;const m=document.getElementById('referralMessage');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(()=>m.textContent='Sample code copied. It does not track referrals or give rewards.').catch(()=>m.textContent='Copy is unavailable on this browser. You can select the code manually.')}else{document.getElementById('inviteCode').select();m.textContent='Select and copy this sample code manually.'}}async function shareInviteCode(){const m=document.getElementById('referralMessage');const msg='Try the EarnZone demo. Sample invite code: EZ-DEMO-2026 (no rewards or referral tracking).';if(navigator.share){try{await navigator.share({title:'EarnZone Demo',text:msg})}catch(e){m.textContent='Share cancelled.'}}else{m.textContent='Sharing is not supported here. Copy the sample code instead.'}}function saveName(){let n=document.getElementById('displayName').value.trim();if(!n){alert('Enter a demo display name.');return}document.getElementById('savedName').textContent='Hello, '+n+'! (demo profile)';document.getElementById('profileHeading').textContent=n;document.querySelector('.avatar').textContent=n.charAt(0).toUpperCase()}
+
+// Local demo persistence: saves this browser's demo data only (not a server/database).
+(function(){
+ const STORAGE_KEY='earnzone_demo_state_v1';
+ const originalUpdate=update;
+ const originalAddTask=addDemoTask;
+ const originalRenderAdminTasks=renderAdminTasks;
+ function saveDemoState(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({balance,claimed,earned,walletTransactions,demoTasks,displayName:document.getElementById('profileHeading')?.textContent||'Guest User'}));}
+  catch(e){const n=document.getElementById('saveStatus');if(n)n.textContent='Browser storage is unavailable; changes may not persist.';}
+ }
+ function loadDemoState(){
+  try{
+   const raw=localStorage.getItem(STORAGE_KEY); if(!raw)return;
+   const d=JSON.parse(raw); if(!d||typeof d!=='object')return;
+   if(Number.isFinite(d.balance))balance=d.balance;
+   if(Number.isFinite(d.claimed))claimed=d.claimed;
+   if(Number.isFinite(d.earned))earned=d.earned;
+   if(Array.isArray(d.walletTransactions))walletTransactions=d.walletTransactions;
+   if(Array.isArray(d.demoTasks))demoTasks=d.demoTasks;
+   if(typeof d.displayName==='string'&&d.displayName&&d.displayName!=='Guest User'){
+    const h=document.getElementById('profileHeading'); if(h)h.textContent=d.displayName;
+    const a=document.querySelector('.avatar'); if(a)a.textContent=d.displayName.charAt(0).toUpperCase();
+    const saved=document.getElementById('savedName'); if(saved)saved.textContent='Hello, '+d.displayName+'! (demo profile)';
+   }
+  }catch(e){/* Ignore invalid or unavailable browser storage. */}
+ }
+ window.update=function(){originalUpdate();saveDemoState();};
+ window.addDemoTask=function(){originalAddTask();saveDemoState();};
+ window.saveName=function(){const name=document.getElementById('displayName').value.trim();if(!name){alert('Enter a demo display name.');return;}document.getElementById('savedName').textContent='Hello, '+name+'! (demo profile)';document.getElementById('profileHeading').textContent=name;document.querySelector('.avatar').textContent=name.charAt(0).toUpperCase();saveDemoState();};
+ loadDemoState();
+ originalRenderAdminTasks();
+ renderTaskCatalog();
+ originalUpdate();
+ const note=document.createElement('p');note.id='saveStatus';note.className='muted';note.textContent='✓ Demo data saves on this device in this browser only.';
+ const panels=document.querySelectorAll('.panel');if(panels.length)panels[0].appendChild(note);
+})();
 </script>
 </body></html>

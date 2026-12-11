@@ -1,63 +1,43 @@
 <!doctype html>
-<html lang="bn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#211a46">
-<title>EarnZone</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24184f"><title>EarnZone</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f2fb;color:#211a46;font-family:Arial,sans-serif}
-header{background:#211a46;color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
-.brand{font-size:25px;font-weight:800}.tag{color:#d5ccff;font-size:13px;margin-top:4px}
-.wrap{padding:16px;max-width:600px;margin:auto}.balance{background:linear-gradient(120deg,#7357e8,#4932a8);color:white;border-radius:18px;padding:20px;margin-top:-5px;box-shadow:0 8px 22px #211a4622}
-.small{font-size:13px;color:#ded6ff}.points{font-size:32px;font-weight:800;margin:8px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-.tile,.panel{background:white;border-radius:15px;padding:16px;box-shadow:0 3px 12px #211a4610}
-.tile b{display:block;margin:8px 0 4px}.muted{font-size:12px;color:#777}
-h3{font-size:17px;margin:20px 0 10px}.task{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
-button{border:0;border-radius:10px;background:#7357e8;color:white;padding:10px 13px;font-weight:700}
-button:disabled{background:#b8b1d7}.nav{display:flex;justify-content:space-around;background:white;padding:12px;position:sticky;bottom:0;border-top:1px solid #eee}
-.nav button{background:transparent;color:#554c76;padding:8px}.nav button.active{background:#eee9ff;color:#5639cf}
-.hidden{display:none}.note{background:#fff5d9;padding:12px;border-radius:12px;color:#765600;font-size:12px;line-height:1.5}
-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
-</style>
-</head>
-<body>
-<header><div class="brand">✦ EarnZone</div><div class="tag">Earn • Reward • Grow</div></header>
-<div class="wrap">
-<section id="home">
- <div class="balance"><div class="small">তোমার ডেমো ব্যালান্স</div><div class="points"><span id="points">250</span> EZ Points</div><div class="small">এগুলো পরীক্ষামূলক পয়েন্ট, আসল টাকা নয়।</div></div>
- <div class="grid">
-  <div class="tile">▶️<b>Video Rewards</b><div class="muted">ভিডিও রিওয়ার্ড</div></div>
-  <div class="tile">✓<b>Daily Tasks</b><div class="muted">ছোট কাজ</div></div>
-  <div class="tile">👥<b>Referral</b><div class="muted">বন্ধু আমন্ত্রণ</div></div>
-  <div class="tile">🖼️<b>Upload</b><div class="muted">ছবি ও ভিডিও</div></div>
- </div>
- <h3>আজকের ডেমো টাস্ক</h3>
- <div class="panel">
-  <div class="task"><div><b>Daily check-in</b><div class="muted">+10 EZ Points</div></div><button onclick="claim(this,10)">Claim</button></div>
-  <div class="task"><div><b>একটি ছোট কাজ</b><div class="muted">+20 EZ Points</div></div><button onclick="claim(this,20)">Claim</button></div>
-  <div class="task"><div><b>EarnZone শেয়ার</b><div class="muted">+15 EZ Points</div></div><button onclick="claim(this,15)">Claim</button></div>
- </div>
-</section>
-<section id="wallet" class="hidden">
- <h3>আমার Wallet</h3><div class="panel"><div class="muted">Demo balance</div><div class="points"><span id="walletPoints">250</span> EZ Points</div><p>UPI Withdrawal</p><input placeholder="UPI ID (ডেমো, এখানে আসল তথ্য দেবেন না)" disabled><button disabled>Withdrawal request (not active)</button></div>
- <p class="note">UPI পেমেন্ট এখনো যুক্ত করা হয়নি। আসল টাকা তোলা বা ব্যাংক/UPI তথ্য নেওয়ার আগে নিরাপদ সার্ভার, যাচাই এবং অনুমোদিত পেমেন্ট পার্টনার দরকার।</p>
-</section>
-<section id="profile" class="hidden">
- <h3>Profile</h3><div class="panel"><b>Guest User</b><p class="muted">EarnZone Demo • India</p><p>Admin panel ও লগইন পরবর্তী ডেভেলপমেন্ট ধাপে যুক্ত হবে।</p></div>
-</section>
-<section id="tasks" class="hidden"><h3>Tasks & Rewards</h3><div class="panel">এটি ডেমো সংস্করণ। এখানে কোনো বাস্তব অর্থ উপার্জনের নিশ্চয়তা নেই।</div></section>
+*{box-sizing:border-box}body{margin:0;background:#f5f3fc;color:#211944;font-family:Arial,sans-serif}header{background:linear-gradient(120deg,#211944,#4932a8);color:white;padding:22px max(18px,calc((100% - 1000px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-size:25px;font-weight:800}.tag,.muted,small{color:#817b95;font-size:13px}.tag{color:#d8d0ff}.wrap{max-width:1000px;margin:auto;padding:22px 18px 70px}.hero{background:linear-gradient(120deg,#7357e8,#4932a8);color:white;padding:24px;border-radius:20px;display:flex;justify-content:space-between;gap:15px;align-items:center}.hero p{color:#e3ddff;max-width:560px;line-height:1.5}.balance{background:#ffffff20;border:1px solid #ffffff40;border-radius:14px;padding:16px;min-width:185px}.balance strong{display:block;font-size:28px;margin:7px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.card,.panel{background:white;border:1px solid #e9e5f3;border-radius:15px;padding:16px}.card b{display:block;margin:8px 0}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.task{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #eee}.task:last-child{border:0}h2{font-size:19px}button{border:0;border-radius:10px;background:#7055e8;color:white;padding:10px 14px;font-weight:bold;cursor:pointer}button:disabled{background:#bcb6d1}button.secondary{background:#eeeaff;color:#5138b4}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav button{background:#eae6f8;color:#514477}nav button.active{background:#24184f;color:white}.page{display:none}.page.active{display:block}.notice{background:#fff7df;border:1px solid #f0dfaa;border-radius:12px;padding:12px;color:#72591a;font-size:12px;line-height:1.5;margin-top:14px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f7f5ff;padding:13px;border-radius:12px}.stat strong{display:block;font-size:20px}input{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:8px 0 12px;font-size:16px}footer{text-align:center;color:#817b95;font-size:12px;padding:20px}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{display:block}.balance{margin-top:15px}}
+</style></head><body>
+<header><div><div class="brand">✦ EarnZone</div><div class="tag">EARN • REWARD • GROW</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="secondary" onclick="showPage('account')">User Panel</button></div></header>
+<main class="wrap">
+<section class="hero"><div><h1>Welcome to EarnZone</h1><p>Explore activities, collect demo points, and track your rewards in one simple dashboard.</p></div><div class="balance"><small style="color:#e3ddff">DEMO POINT BALANCE</small><strong><span id="points">250</span> EZ</strong><small style="color:#e3ddff">Demo points only · No cash value</small></div></section>
+<nav><button class="active" data-page="home" onclick="showPage('home')">Home</button><button data-page="tasks" onclick="showPage('tasks')">Tasks</button><button data-page="referral" onclick="showPage('referral')">Referral</button><button data-page="wallet" onclick="showPage('wallet')">Wallet</button><button data-page="account" onclick="showPage('account')">User Panel</button><button data-page="admin" onclick="showPage('admin')">Admin Preview</button></nav>
+<section id="home" class="page active"><div class="grid"><div class="card">▶️<b>Video Rewards</b><small>Featured videos</small></div><div class="card">✓<b>Daily Tasks</b><small>Sample activities</small></div><div class="card">👥<b>Referrals</b><small>Invite preview</small></div><div class="card">▣<b>Wallet</b><small>Demo points</small></div></div>
+<div class="layout"><div class="panel"><h2>Featured Demo Tasks</h2><div class="task"><div><b>Daily check-in</b><small>Collect 10 demo points</small></div><button onclick="claim(this,10)">Claim +10</button></div><div class="task"><div><b>Explore dashboard</b><small>Collect 15 demo points</small></div><button onclick="claim(this,15)">Claim +15</button></div><div class="task"><div><b>Read community guidelines</b><small>Collect 20 demo points</small></div><button onclick="claim(this,20)">Claim +20</button></div></div>
+<div class="panel"><h2>Your Activity</h2><div class="statrow"><div class="stat"><strong id="completed">0</strong><small>Tasks claimed</small></div><div class="stat"><strong>0</strong><small>Cash payouts</small></div><div class="stat"><strong>Demo</strong><small>Account type</small></div></div><p class="muted">Demo activity only in this browser session.</p></div></div></section>
+<section id="tasks" class="page"><div class="panel"><h2>Tasks & Rewards</h2><p class="muted">Return to Home to try the sample tasks. Points are not money.</p></div></section>
+<section id="referral" class="page"><div class="panel"><h2>Referral Preview</h2><p class="muted">A real referral system can be added after secure accounts and anti-abuse checks are configured. No referral codes or bonuses are active in this demo.</p></div></section>
+<section id="wallet" class="page"><div class="panel"><h2>Wallet</h2><p class="muted">Demo balance</p><h1><span id="walletPoints">250</span> EZ Points</h1><button disabled>UPI withdrawal — Not available</button><div class="notice">Real-money payments are not enabled. Do not enter UPI IDs, bank details, passwords, or OTPs into this demo. A real payment feature needs a secure backend and approved payment provider.</div></div></section>
+<section id="account" class="page">
+<div class="panel">
+<h2>My User Panel</h2>
+<p class="muted">Your personal demo dashboard. No real account or sign-in is created.</p>
+<div class="statrow">
+<div class="stat"><strong id="userPanelPoints">250 EZ</strong><small>Demo points</small></div>
+<div class="stat"><strong id="userPanelTasks">0</strong><small>Tasks claimed</small></div>
+<div class="stat"><strong>Demo</strong><small>Profile status</small></div>
 </div>
-<div class="nav">
- <button class="active" onclick="show('home',this)">⌂<br>Home</button>
- <button onclick="show('tasks',this)">✓<br>Tasks</button>
- <button onclick="show('wallet',this)">▣<br>Wallet</button>
- <button onclick="show('profile',this)">●<br>Profile</button>
-</div>
+<h2 style="margin-top:22px">Profile</h2>
+<label for="displayName">Display name</label>
+<input id="displayName" maxlength="30" placeholder="Enter a demo display name">
+<button onclick="saveName()">Save demo profile</button>
+<p id="savedName" class="muted">Guest user</p>
+<h2 style="margin-top:22px">Recent activity</h2>
+<p id="userActivity" class="muted">No tasks claimed yet. Try a sample task on the Home page.</p>
+<div class="notice">This is a front-end demo only. Do not enter passwords, phone numbers, UPI IDs, bank details, or OTPs. Demo points have no cash value.</div>
+</div></section>
+<section id="admin" class="page"><div class="panel"><h2>Admin Dashboard Preview</h2><div class="statrow"><div class="stat"><strong>Demo</strong><small>Users</small></div><div class="stat"><strong>0</strong><small>Payment requests</small></div><div class="stat"><strong>Preview</strong><small>Reports</small></div></div><p class="muted">Public preview only, not a protected admin panel. A production admin area needs server-side authentication, role permissions, audit logs, and a secure database.</p></div></section>
+<div class="notice"><b>Important:</b> EarnZone is a front-end demo. Points are not money, tasks do not generate income, and UPI payouts are inactive. Do not promise earnings until a lawful, funded rewards model and secure payment system exist.</div>
+</main><footer>© 2026 EarnZone · Free website starter</footer>
 <script>
-let balance=250;
-function claim(btn,amount){if(btn.disabled)return;balance+=amount;document.getElementById('points').textContent=balance;document.getElementById('walletPoints').textContent=balance;btn.textContent='Claimed';btn.disabled=true;}
-function show(id,btn){['home','wallet','profile','tasks'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');}
+let balance=250,claimed=0;function update(){document.getElementById('points').textContent=balance;document.getElementById('walletPoints').textContent=balance;document.getElementById('completed').textContent=claimed;document.getElementById('userPanelPoints').textContent=balance+' EZ';document.getElementById('userPanelTasks').textContent=claimed}
+function claim(b,n){if(b.disabled)return;balance+=n;claimed++;b.disabled=true;b.textContent='Claimed';document.getElementById('userActivity').textContent=claimed+' sample task(s) claimed in this browser session.';update()}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+function saveName(){let n=document.getElementById('displayName').value.trim();if(!n){alert('Enter a demo display name.');return}document.getElementById('savedName').textContent='Hello, '+n+'! (demo profile)'}
 </script>
 </body></html>
